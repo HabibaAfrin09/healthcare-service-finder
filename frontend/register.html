@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Healthcare Service Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Healthcare Service Finder</h1>
+        <p>Create Your Account</p>
+    </header>
+
+    <main>
+        <section class="register-section">
+
+            <h2>Register</h2>
+
+            <form id="registerForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required>
+
+                <label for="role">Register As</label>
+                <select id="role" required>
+                    <option value="">Select Role</option>
+                    <option value="user">User</option>
+                    <option value="member">Healthcare Member</option>
+                </select>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p>Already have an account? <a href="login.html">Login</a></p>
+
+        </section>
+    </main>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>

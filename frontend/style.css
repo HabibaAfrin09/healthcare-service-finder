@@ -98,3 +98,79 @@ nav h2 {
 .card h3 {
     margin-top: 0;
 }
+
+
+
+
+
+/* Registration Page */
+
+.register-section {
+    background-color: white;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.register-section h2 {
+    text-align: center;
+    color: #2c7a7b;
+    margin-bottom: 25px;
+}
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#registerForm label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#registerForm input,
+#registerForm select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+#registerForm input:focus,
+#registerForm select:focus {
+    outline: none;
+    border-color: #2c7a7b;
+}
+
+#registerForm button {
+    background-color: #2c7a7b;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#registerForm button:hover {
+    background-color: #205e60;
+}
+
+.register-section p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-section a {
+    color: #2c7a7b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
