@@ -1,8 +1,6 @@
-
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
@@ -12,14 +10,13 @@ import (
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		writeJSON(w, http.StatusMethodNotAllowed, map[string]string{
+			"error": "Method not allowed",
+		})
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-
-	json.NewEncoder(w).Encode(map[string]string{
+	writeJSON(w, http.StatusOK, map[string]string{
 		"status":  "ok",
 		"message": "Healthcare Service Finder API is running",
 	})
@@ -41,6 +38,21 @@ func main() {
 
 	mux.HandleFunc("/api/health", healthHandler)
 	mux.HandleFunc("/api/register", registerHandler)
+	mux.HandleFunc("/api/login", loginHandler)
+
+	mux.Handle(
+		"/api/me",
+		authMiddleware(http.HandlerFunc(meHandler)),
+	)
+
+	mux.Handle(
+		"/api/admin/test",
+		authMiddleware(
+			requireRole("admin")(
+				http.HandlerFunc(adminTestHandler),
+			),
+		),
+	)
 
 	mux.Handle("/", http.FileServer(http.Dir("../frontend")))
 
