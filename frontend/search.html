@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Professionals - Healthcare Service Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="member-header">
+        <h1>Healthcare Service Finder</h1>
+        <p>Find Verified Healthcare Professionals</p>
+    </header>
+
+    <main class="search-container">
+        <h2>Find Healthcare Professionals</h2>
+        <p>Search verified doctors, nurses and midwives.</p>
+
+        <form id="searchForm" class="search-form">
+            <div>
+                <label for="searchQuery">Search</label>
+                <input type="text" id="searchQuery"
+                    placeholder="Name, specialty or workplace">
+            </div>
+
+            <div>
+                <label for="memberTypeFilter">Member Type</label>
+                <select id="memberTypeFilter">
+                    <option value="">All Professionals</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="nurse">Nurse</option>
+                    <option value="midwife">Midwife</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="specialtyFilter">Specialty</label>
+                <input type="text" id="specialtyFilter"
+                    placeholder="e.g. Cardiology">
+            </div>
+
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="searchMessage" role="status" aria-live="polite"></p>
+        <div id="searchResults" class="search-results"></div>
+    </main>
+
+    <script src="js/search.js"></script>
+</body>
+</html>

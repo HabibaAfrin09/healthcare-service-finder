@@ -40,6 +40,8 @@ func main() {
 	mux.HandleFunc("/api/health", healthHandler)
 	mux.HandleFunc("/api/register", registerHandler)
 
+	mux.HandleFunc("/api/members/search", searchMembersHandler)
+
 	mux.Handle("/", http.FileServer(http.Dir("../frontend")))
 
 	fmt.Println("Server running at http://localhost:8080")
