@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - Healthcare Service Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="member-header">
+        <h1>Healthcare Service Finder</h1>
+        <p>Healthcare Professional Dashboard</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>My Dashboard</h2>
+                <p>Manage your professional information</p>
+            </div>
+            <a href="member-profile.html" class="dashboard-btn">
+                Edit Profile
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="profile-top">
+                <div class="profile-avatar">+</div>
+                <div>
+                    <h3 id="displayName">Healthcare Member</h3>
+                    <p id="displayType">Professional</p>
+                </div>
+            </div>
+
+            <span class="status-badge pending" id="verificationStatus">
+                Verification Pending
+            </span>
+
+            <div class="profile-details">
+                <div><strong>Degree:</strong> <span id="displayDegree">—</span></div>
+                <div><strong>Qualifications:</strong> <span id="displayQualifications">—</span></div>
+                <div><strong>Specialty:</strong> <span id="displaySpecialty">—</span></div>
+                <div><strong>Experience:</strong> <span id="displayExperience">—</span></div>
+                <div><strong>Workplace:</strong> <span id="displayWorkplace">—</span></div>
+                <div><strong>Workplace Type:</strong> <span id="displayWorkplaceType">—</span></div>
+                <div><strong>Consultation Fee:</strong> <span id="displayFee">—</span></div>
+                <div><strong>Assistant Phone:</strong> <span id="displayPhone">—</span></div>
+                <div><strong>Available Times:</strong> <span id="displayTimes">—</span></div>
+            </div>
+        </div>
+
+        <p class="dashboard-note">
+            Your public profile will become visible after admin approval.
+        </p>
+
+    </main>
+
+    <script src="js/member-dashboard.js"></script>
+</body>
+</html>
