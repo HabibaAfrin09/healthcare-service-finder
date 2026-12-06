@@ -4,7 +4,10 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
+
+	"github.com/joho/godotenv"
 )
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
@@ -23,14 +26,25 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	err := godotenv.Load("../.env")
+	if err != nil {
+		log.Fatal("Could not load .env file: ", err)
+	}
+
+	err = connectDB()
+	if err != nil {
+		log.Fatal("Database connection failed: ", err)
+	}
+	defer db.Close()
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/api/health", healthHandler)
+	mux.HandleFunc("/api/register", registerHandler)
+
+	mux.Handle("/", http.FileServer(http.Dir("../frontend")))
 
 	fmt.Println("Server running at http://localhost:8080")
 
-	err := http.ListenAndServe(":8080", mux)
-	if err != nil {
-		fmt.Println("Server error:", err)
-	}
+	log.Fatal(http.ListenAndServe(":8080", mux))
 }
