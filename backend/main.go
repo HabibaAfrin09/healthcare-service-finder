@@ -40,6 +40,11 @@ func main() {
 	mux.HandleFunc("/api/register", registerHandler)
 	mux.HandleFunc("/api/login", loginHandler)
 
+	mux.HandleFunc(
+		"/api/public/members/{profileID}",
+		publicMemberProfileHandler,
+	)
+
 	mux.Handle(
 		"/api/member/profile",
 		authMiddleware(http.HandlerFunc(memberProfileHandler)),
