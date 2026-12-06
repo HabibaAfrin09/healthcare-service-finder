@@ -713,6 +713,70 @@ nav h2 {
 }
 
 
+.public-profile-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+}
+
+.public-profile-card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.public-profile-heading h1 {
+    margin-bottom: 8px;
+}
+
+.profile-type {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #075985;
+    text-transform: capitalize;
+}
+
+.profile-rating {
+    margin: 18px 0;
+    font-weight: 600;
+}
+
+.public-profile-details p {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.profile-contact {
+    margin-top: 24px;
+}
+
+.profile-phone {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #0d9488;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.profile-message {
+    padding: 20px;
+    background: #fff7ed;
+    border-radius: 12px;
+}
+
+
+
 
 
 
