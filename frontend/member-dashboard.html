@@ -40,18 +40,48 @@
             </span>
 
             <div class="profile-details">
-                <div><strong>Degree:</strong> <span id="displayDegree">—</span></div>
-                <div><strong>Qualifications:</strong> <span id="displayQualifications">—</span></div>
-                <div><strong>Specialty:</strong> <span id="displaySpecialty">—</span></div>
-                <div><strong>Experience:</strong> <span id="displayExperience">—</span></div>
-                <div><strong>Workplace:</strong> <span id="displayWorkplace">—</span></div>
-                <div><strong>Workplace Type:</strong> <span id="displayWorkplaceType">—</span></div>
-                <div><strong>Consultation Fee:</strong> <span id="displayFee">—</span></div>
-                <div><strong>Assistant Phone:</strong> <span id="displayPhone">—</span></div>
-                <div><strong>Available Times:</strong> <span id="displayTimes">—</span></div>
+                <div><strong>Degree:</strong> <span id="displayDegree">â€”</span></div>
+                <div><strong>Qualifications:</strong> <span id="displayQualifications">â€”</span></div>
+                <div><strong>Specialty:</strong> <span id="displaySpecialty">â€”</span></div>
+                <div><strong>Experience:</strong> <span id="displayExperience">â€”</span></div>
+                <div><strong>Workplace:</strong> <span id="displayWorkplace">â€”</span></div>
+                <div><strong>Workplace Type:</strong> <span id="displayWorkplaceType">â€”</span></div>
+                <div><strong>Consultation Fee:</strong> <span id="displayFee">â€”</span></div>
+                <div><strong>Assistant Phone:</strong> <span id="displayPhone">â€”</span></div>
+                <div><strong>Available Times:</strong> <span id="displayTimes">â€”</span></div>
             </div>
         </div>
 
+        <div class="dashboard-card" id="documentSection">
+            <h2>Verification Document Upload</h2>
+            <p>Upload your professional verification document. PDF, JPG and PNG are accepted (maximum 5 MB).</p>
+
+            <form id="documentUploadForm">
+                <label for="documentType">Document Type</label>
+                <select id="documentType" name="document_type" required>
+                    <option value="">Select document type</option>
+                    <option value="Medical Certificate">Medical Certificate</option>
+                    <option value="Degree Certificate">Degree Certificate</option>
+                    <option value="Professional License">Professional License</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="documentFile">Choose Document</label>
+                <input
+                    type="file"
+                    id="documentFile"
+                    name="file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                >
+
+                <button type="submit" class="dashboard-btn">Upload Document</button>
+                <p id="documentMessage" aria-live="polite"></p>
+            </form>
+
+            <h3>My Uploaded Documents</h3>
+            <div id="documentList">Loading documents...</div>
+        </div>
         <p class="dashboard-note">
             Your public profile will become visible after admin approval.
         </p>

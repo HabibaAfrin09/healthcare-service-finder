@@ -55,7 +55,7 @@ func main() {
 	mux.HandleFunc("GET /api/public/members/{profileID}", publicMemberProfileHandler)
 
 	// Member profile creation
-	mux.Handle("POST /api/member/profile", authMiddleware(requireRole("member")(http.HandlerFunc(createMemberProfileHandler))))
+	mux.Handle("POST /api/member/profile", authMiddleware(http.HandlerFunc(createMemberProfileHandler)))
 
 	// Member reviews
 	mux.HandleFunc("GET /api/public/members/{profileID}/reviews", listMemberReviewsHandler)
@@ -66,6 +66,15 @@ func main() {
 		authMiddleware(requireRole("admin")(http.HandlerFunc(adminVerificationsHandler))))
 	mux.Handle("PUT /api/admin/verifications/{profileID}",
 		authMiddleware(requireRole("admin")(http.HandlerFunc(adminVerificationDecisionHandler))))
+
+	mux.Handle("/api/member/documents",
+		authMiddleware(http.HandlerFunc(memberDocumentsHandler)))
+
+	mux.Handle("/api/admin/verifications/{profileID}/documents",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminMemberDocumentsHandler))))
+
+	mux.Handle("/api/admin/documents/{documentID}",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminDocumentDownloadHandler))))
 
 	// Frontend
 	mux.Handle("/", http.FileServer(http.Dir("../frontend")))

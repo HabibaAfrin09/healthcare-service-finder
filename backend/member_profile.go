@@ -121,8 +121,8 @@ func saveMemberProfile(
 		return err
 	}
 
-	if role != "member" {
-		return errors.New("only members can create profiles")
+	if role != "user" && role != "member" {
+		return errors.New("only user accounts can create member profiles")
 	}
 
 	var workplaceType interface{}
