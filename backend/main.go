@@ -37,13 +37,37 @@ func main() {
 
 	mux := http.NewServeMux()
 
+	// Health and authentication
 	mux.HandleFunc("/api/health", healthHandler)
 	mux.HandleFunc("/api/register", registerHandler)
+	mux.HandleFunc("/api/login", loginHandler)
+	mux.Handle("GET /api/me",
+		authMiddleware(http.HandlerFunc(meHandler)))
 
+	// Search
 	mux.HandleFunc("/api/members/search", searchMembersHandler)
 
+	// Hospitals
 	mux.HandleFunc("GET /api/hospitals", hospitalListHandler)
 	mux.HandleFunc("GET /api/hospitals/{id}", hospitalDetailHandler)
+
+	// Public member profiles
+	mux.HandleFunc("GET /api/public/members/{profileID}", publicMemberProfileHandler)
+
+	// Member profile creation
+	mux.Handle("POST /api/member/profile", authMiddleware(requireRole("member")(http.HandlerFunc(createMemberProfileHandler))))
+
+	// Member reviews
+	mux.HandleFunc("GET /api/public/members/{profileID}/reviews", listMemberReviewsHandler)
+	mux.Handle("POST /api/public/members/{profileID}/reviews",
+		authMiddleware(requireRole("user")(http.HandlerFunc(createMemberReviewHandler))))
+	// Admin verification
+	mux.Handle("GET /api/admin/verifications",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminVerificationsHandler))))
+	mux.Handle("PUT /api/admin/verifications/{profileID}",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminVerificationDecisionHandler))))
+
+	// Frontend
 	mux.Handle("/", http.FileServer(http.Dir("../frontend")))
 
 	fmt.Println("Server running at http://localhost:8080")

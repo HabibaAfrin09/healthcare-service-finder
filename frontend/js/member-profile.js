@@ -1,9 +1,16 @@
-
 const memberForm = document.getElementById("memberProfileForm");
 const memberMessage = document.getElementById("memberMessage");
 
-memberForm.addEventListener("submit", function (event) {
+memberForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    const token = localStorage.getItem("authToken");
+
+    if (!token) {
+        memberMessage.style.color = "red";
+        memberMessage.textContent = "Please login with your Member account first.";
+        return;
+    }
 
     const memberType = document.getElementById("memberType").value;
     const degree = document.getElementById("degree").value.trim();
@@ -16,18 +23,14 @@ memberForm.addEventListener("submit", function (event) {
     const assistantPhone = document.getElementById("assistantPhone").value.trim();
     const availableTimes = document.getElementById("availableTimes").value.trim();
 
-    memberMessage.style.color = "red";
-    memberMessage.textContent = "";
+    const experience = Number(experienceValue);
 
     if (!["doctor", "nurse", "midwife"].includes(memberType)) {
         memberMessage.textContent = "Please select a valid member type.";
         return;
     }
 
-    const experience = Number(experienceValue);
-
-    if (experienceValue === "" ||
-        !Number.isInteger(experience) ||
+    if (experienceValue === "" || !Number.isInteger(experience) ||
         experience < 0 || experience > 80) {
         memberMessage.textContent = "Enter valid experience (0-80 years).";
         return;
@@ -40,7 +43,6 @@ memberForm.addEventListener("submit", function (event) {
 
     if (consultationFeeValue !== "") {
         const fee = Number(consultationFeeValue);
-
         if (!Number.isFinite(fee) || fee < 0 || fee > 99999999.99) {
             memberMessage.textContent = "Enter a valid consultation fee.";
             return;
@@ -49,21 +51,43 @@ memberForm.addEventListener("submit", function (event) {
 
     const profileData = {
         member_type: memberType,
-        degree: degree,
-        qualifications: qualifications,
-        specialty: specialty,
+        degree,
+        qualifications,
+        specialty,
         experience_years: experience,
         workplace_name: workplaceName,
         workplace_type: workplaceType,
-        consultation_fee: consultationFeeValue === ""
-            ? null : Number(consultationFeeValue),
+        consultation_fee: consultationFeeValue === "" ? null : Number(consultationFeeValue),
         assistant_phone: assistantPhone,
         available_times: availableTimes
     };
 
-    console.log("Validated member profile:", profileData);
+    memberMessage.style.color = "black";
+    memberMessage.textContent = "Saving member profile...";
 
-    memberMessage.style.color = "green";
-    memberMessage.textContent =
-        "Validation successful! Backend integration is pending.";
+    try {
+        const response = await fetch("/api/member/profile", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(profileData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            memberMessage.style.color = "green";
+            memberMessage.textContent = result.message;
+            memberForm.reset();
+        } else {
+            memberMessage.style.color = "red";
+            memberMessage.textContent = result.error || "Profile creation failed.";
+        }
+    } catch (error) {
+        console.error(error);
+        memberMessage.style.color = "red";
+        memberMessage.textContent = "Cannot connect to server.";
+    }
 });

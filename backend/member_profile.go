@@ -2,9 +2,12 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"math"
+	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -153,4 +156,72 @@ func saveMemberProfile(
 	}
 
 	return tx.Commit()
+}
+
+// POST /api/member/profile
+func createMemberProfileHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeJSON(w, http.StatusMethodNotAllowed, map[string]string{
+			"error": "Method not allowed",
+		})
+		return
+	}
+
+	claims, ok := r.Context().Value(userClaimsKey).(*Claims)
+	if !ok || claims == nil {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "Authentication required",
+		})
+		return
+	}
+
+	if !strings.HasPrefix(claims.Subject, "user:") {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "Invalid user identity",
+		})
+		return
+	}
+
+	userID, err := strconv.ParseInt(strings.TrimPrefix(claims.Subject, "user:"), 10, 64)
+	if err != nil {
+		writeJSON(w, http.StatusUnauthorized, map[string]string{
+			"error": "Invalid user identity",
+		})
+		return
+	}
+
+	var profile MemberProfileRequest
+
+	decoder := json.NewDecoder(r.Body)
+	if err := decoder.Decode(&profile); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{
+			"error": "Invalid JSON request",
+		})
+		return
+	}
+
+	if err := validateMemberProfile(&profile); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	if err := saveMemberProfile(r.Context(), userID, profile); err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "duplicate entry") {
+			writeJSON(w, http.StatusConflict, map[string]string{
+				"error": "Member profile already exists",
+			})
+			return
+		}
+
+		writeJSON(w, http.StatusInternalServerError, map[string]string{
+			"error": "Could not save member profile",
+		})
+		return
+	}
+
+	writeJSON(w, http.StatusCreated, map[string]string{
+		"message": "Member profile created successfully. Waiting for admin verification.",
+	})
 }

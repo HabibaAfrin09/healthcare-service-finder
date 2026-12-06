@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Verification - Healthcare Service Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="member-header">
+        <h1>Healthcare Service Finder</h1>
+        <p>Admin Verification Dashboard</p>
+    </header>
+
+    <main class="admin-container">
+
+        <div class="admin-heading">
+            <div>
+                <h2>Member Verification Requests</h2>
+                <p>Review professional profiles and uploaded documents.</p>
+            </div>
+
+            <button id="refreshBtn" class="admin-refresh-btn">
+                Refresh
+            </button>
+        </div>
+
+        <div class="admin-summary">
+            <div class="admin-summary-card">
+                <span>Pending Applications</span>
+                <strong id="pendingCount">0</strong>
+            </div>
+        </div>
+
+        <p id="adminMessage" class="admin-message"></p>
+
+        <section id="verificationList" class="verification-list">
+            <p class="admin-loading">Loading applications...</p>
+        </section>
+
+    </main>
+
+    <script src="js/admin-verification.js"></script>
+</body>
+</html>

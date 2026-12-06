@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Service Finder - Public Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reviews-section {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid #ddd;
+        }
+        .review-item {
+            padding: 16px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .review-stars {
+            color: #e6a700;
+            font-size: 18px;
+        }
+        .review-date {
+            color: #777;
+            font-size: 13px;
+        }
+        .review-form {
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .review-form label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font: inherit;
+        }
+        .review-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .review-form button {
+            margin-top: 12px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #reviewMessage {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <main class="public-profile-container">
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+
+        <section id="profileLoading">
+            <p>Loading member profile...</p>
+        </section>
+
+        <section id="profileError" class="profile-message" hidden>
+            <h2>Profile unavailable</h2>
+            <p id="errorMessage"></p>
+        </section>
+
+        <article id="publicProfile" class="public-profile-card" hidden>
+            <div class="public-profile-heading">
+                <h1 id="fullName"></h1>
+                <span id="memberType" class="profile-type"></span>
+            </div>
+
+            <div class="profile-rating">
+                <span id="averageRating"></span>
+                <span id="reviewCount"></span>
+            </div>
+
+            <div class="public-profile-details">
+                <p><strong>Degree:</strong> <span id="degree"></span></p>
+                <p><strong>Qualifications:</strong> <span id="qualifications"></span></p>
+                <p><strong>Specialty:</strong> <span id="specialty"></span></p>
+                <p><strong>Experience:</strong> <span id="experience"></span></p>
+                <p><strong>Workplace:</strong> <span id="workplace"></span></p>
+                <p><strong>Workplace Type:</strong> <span id="workplaceType"></span></p>
+                <p><strong>Consultation Fee:</strong> <span id="consultationFee"></span></p>
+                <p><strong>Available Times:</strong> <span id="availableTimes"></span></p>
+            </div>
+
+            <div class="profile-contact">
+                <h3>Appointment Contact</h3>
+                <a id="assistantPhone" class="profile-phone" href="#">
+                    Contact Assistant
+                </a>
+            </div>
+
+            <section class="reviews-section">
+                <h2>Patient Reviews</h2>
+                <div id="reviewList">
+                    <p>Loading reviews...</p>
+                </div>
+
+                <form id="reviewForm" class="review-form" hidden>
+                    <h3>Write a Review</h3>
+
+                    <label for="reviewRating">Your Rating</label>
+                    <select id="reviewRating" required>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+
+                    <label for="reviewComment">Your Comment</label>
+                    <textarea
+                        id="reviewComment"
+                        maxlength="2000"
+                        placeholder="Share your experience..."
+                    ></textarea>
+
+                    <button id="reviewSubmitButton" type="submit">
+                        Submit Review
+                    </button>
+
+                    <p id="reviewMessage" aria-live="polite"></p>
+                </form>
+
+                <p id="reviewLoginNotice" hidden>
+                    Please log in with a regular user account to submit a review.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <script src="js/public-profile.js"></script>
+</body>
+</html>
