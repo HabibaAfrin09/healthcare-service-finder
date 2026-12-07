@@ -61,6 +61,9 @@ func main() {
 	mux.HandleFunc("GET /api/public/members/{profileID}/reviews", listMemberReviewsHandler)
 	mux.Handle("POST /api/public/members/{profileID}/reviews",
 		authMiddleware(requireRole("user")(http.HandlerFunc(createMemberReviewHandler))))
+
+	mux.Handle("GET /api/member/profile", authMiddleware(http.HandlerFunc(getMyMemberProfileHandler)))
+	mux.Handle("PUT /api/member/profile", authMiddleware(http.HandlerFunc(updateMyMemberProfileHandler)))
 	// Admin verification
 	mux.Handle("GET /api/admin/verifications",
 		authMiddleware(requireRole("admin")(http.HandlerFunc(adminVerificationsHandler))))
@@ -75,6 +78,30 @@ func main() {
 
 	mux.Handle("/api/admin/documents/{documentID}",
 		authMiddleware(requireRole("admin")(http.HandlerFunc(adminDocumentDownloadHandler))))
+
+	// Diagnostic Centers
+	mux.HandleFunc("GET /api/diagnostic-centers", diagnosticCenterListHandler)
+	mux.HandleFunc("GET /api/diagnostic-centers/{id}", diagnosticCenterDetailHandler)
+
+	// Admin Diagnostic Centers
+	mux.Handle("POST /api/admin/diagnostic-centers",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminCreateDiagnosticCenterHandler))))
+	mux.Handle("PUT /api/admin/diagnostic-centers/{id}",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminUpdateDiagnosticCenterHandler))))
+	mux.Handle("POST /api/admin/diagnostic-centers/{id}/tests",
+		authMiddleware(requireRole("admin")(http.HandlerFunc(adminAddDiagnosticTestPriceHandler))))
+
+	// Emergency Services
+	mux.HandleFunc("GET /api/emergency-services", emergencyServicesHandler)
+	mux.HandleFunc("GET /api/emergency-services/{id}", emergencyServiceDetailHandler)
+
+	// User Favorites
+	mux.Handle("GET /api/favorites",
+		authMiddleware(requireRole("user")(http.HandlerFunc(favoritesHandler))))
+	mux.Handle("POST /api/favorites/{memberID}",
+		authMiddleware(requireRole("user")(http.HandlerFunc(favoritesHandler))))
+	mux.Handle("DELETE /api/favorites/{memberID}",
+		authMiddleware(requireRole("user")(http.HandlerFunc(favoritesHandler))))
 
 	// Frontend
 	mux.Handle("/", http.FileServer(http.Dir("../frontend")))
