@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - Healthcare Service Finder</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>Healthcare Finder</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/search.html">Healthcare Professionals</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/diagnostic-centers.html">Diagnostic Centers</a>
+            <a href="/emergency-services.html">Emergency</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>My Favorites</h1>
+            <p>Your saved healthcare professionals</p>
+        </section>
+
+        <section class="services">
+            <div id="favoritesMessage">Loading your favorites...</div>
+            <div id="favoritesList" class="cards"></div>
+        </section>
+    </main>
+
+    <script src="/js/favorites.js"></script>
+    <script src="/js/session.js"></script>
+</body>
+</html>
