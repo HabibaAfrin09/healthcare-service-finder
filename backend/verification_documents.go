@@ -35,7 +35,7 @@ func getMemberProfileID(r *http.Request) (int64, error) {
 		`SELECT mp.id
 		 FROM member_profiles mp
 		 JOIN users u ON u.id = mp.user_id
-		 WHERE mp.user_id = ? AND u.role = 'member'`,
+		 WHERE mp.user_id = ?`,
 		userID,
 	).Scan(&profileID)
 

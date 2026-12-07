@@ -1,108 +1,102 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Healthcare Service Finder</title>
-
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-    <nav>
+    <nav class="main-navigation">
         <h2>Healthcare Finder</h2>
 
         <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#">Healthcare Professionals</a>
-            <a href="#">Hospitals</a>
-            <a href="#">Diagnostic Centers</a>
-            <a href="#">Emergency</a>
-            <a href="#">Login</a>
-            <a href="#">Register</a>
+            <a href="/" class="active">Home</a>
+            <a href="/search.html">Healthcare Professionals</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/diagnostic-centers.html">Diagnostic Centers</a>
+            <a href="/emergency-services.html">Emergency</a>
+            <a href="/login.html" class="auth-link">Login</a>
+            <a href="/register.html" class="auth-link">Register</a>
         </div>
     </nav>
 
     <main>
-
-        <section class="hero">
-
+        <section class="hero homepage-hero">
             <h1>Find Trusted Healthcare Services</h1>
-
             <p>
-                Find verified healthcare professionals, hospitals
-                and diagnostic centers easily.
+                Find verified doctors, nurses, hospitals and diagnostic
+                centers easily in one place.
             </p>
 
-            <div class="search-box">
-
-                <input
-                    type="text"
-                    placeholder="Search healthcare professional"
-                >
-
-                <select>
-                    <option>All Specialists</option>
-                    <option>Cardiologist</option>
-                    <option>Neurologist</option>
-                    <option>Dermatologist</option>
-                </select>
-
-                <button>Search</button>
-
+            <div class="hero-actions">
+                <a href="/search.html" class="home-primary-button">
+                    Find Healthcare Professionals
+                </a>
+                <a href="/emergency-services.html" class="home-secondary-button">
+                    Emergency Services
+                </a>
             </div>
-
         </section>
 
-
-        <section class="services">
-
-            <h2>Our Services</h2>
+        <section class="services homepage-services">
+            <h2>Explore Our Services</h2>
+            <p class="services-subtitle">
+                Choose a service to get started.
+            </p>
 
             <div class="cards">
 
-                <div class="card">
+                <div class="card home-service-card">
                     <h3>Healthcare Professionals</h3>
                     <p>
-                        Find verified doctors, nurses, midwives and
-                        other healthcare professionals.
+                        Find verified doctors, nurses, midwives and other
+                        healthcare professionals.
                     </p>
+                    <a href="/search.html" class="service-link">
+                        Find Professionals →
+                    </a>
                 </div>
 
-                <div class="card">
+                <div class="card home-service-card">
                     <h3>Hospitals</h3>
                     <p>
-                        Find government and private hospitals.
+                        Explore government and private hospitals and
+                        their available information.
                     </p>
+                    <a href="/hospitals.html" class="service-link">
+                        Find Hospitals →
+                    </a>
                 </div>
 
-                <div class="card">
+                <div class="card home-service-card">
                     <h3>Diagnostic Centers</h3>
                     <p>
                         Search diagnostic centers, available tests
-                        and their prices.
+                        and test prices.
                     </p>
+                    <a href="/diagnostic-centers.html" class="service-link">
+                        Find Diagnostic Centers →
+                    </a>
                 </div>
 
-                <div class="card">
+                <div class="card home-service-card">
                     <h3>Emergency Services</h3>
                     <p>
                         Find emergency hospitals and ambulance
                         contact information.
                     </p>
+                    <a href="/emergency-services.html" class="service-link">
+                        Get Emergency Help →
+                    </a>
                 </div>
 
             </div>
-
         </section>
-
     </main>
 
-    <script src="script.js"></script>
-
+    <script src="/script.js"></script>
+    <script src="/js/session.js"></script>
 </body>
-
 </html>

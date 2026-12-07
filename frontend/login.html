@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,14 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <header>
+    <header class="member-header">
         <h1>Healthcare Service Finder</h1>
-        <p>Welcome Back</p>
+        <p>Login to your account</p>
     </header>
 
     <main>
-        <section class="register-section">
+        <section class="member-section">
             <h2>Login</h2>
 
             <form id="loginForm">
@@ -24,17 +23,15 @@
                 <label for="password">Password</label>
                 <input type="password" id="password" required>
 
-                <button type="submit" id="loginButton">Login</button>
+                <button type="submit">Login</button>
             </form>
 
-            <p id="loginMessage"></p>
-
-            <p>Don't have an account?
-                <a href="register.html">Register</a>
-            </p>
+            <p id="loginMessage" role="status" aria-live="polite"></p>
         </section>
     </main>
 
     <script src="js/login.js"></script>
+<script src="/js/session.js"></script>
 </body>
 </html>
+

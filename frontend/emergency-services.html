@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Services | Healthcare Service Finder</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/search.html">Healthcare Professionals</a>
+        <a href="/hospitals.html">Hospitals</a>
+        <a href="/diagnostic-centers.html">Diagnostic Centers</a>
+        <a href="/emergency-services.html">Emergency</a>
+        <a href="/login.html">Login</a>
+        <a href="/register.html">Register</a>
+    </nav>
+
+    <main class="container">
+        <h1>Emergency Services</h1>
+        <p>Find emergency hospitals and ambulance services.</p>
+
+        <form id="emergencySearchForm">
+            <input id="emergencyQuery" type="search"
+                placeholder="Search by name, address or phone">
+            <select id="emergencyType">
+                <option value="">All Services</option>
+                <option value="hospital">Hospitals</option>
+                <option value="ambulance">Ambulance</option>
+            </select>
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="emergencyMessage" aria-live="polite"></p>
+        <section id="emergencyResults"></section>
+    </main>
+
+    <script src="/js/emergency-services.js"></script>
+    <script src="/js/session.js"></script>
+</body>
+</html>

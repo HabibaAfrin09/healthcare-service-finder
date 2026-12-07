@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Diagnostic Centers</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .diagnostic-admin { max-width: 1000px; margin: 30px auto; padding: 20px; }
+        .diagnostic-panel { background: white; padding: 22px; margin: 20px 0; border-radius: 10px; box-shadow: 0 2px 8px #0001; }
+        .diagnostic-panel input, .diagnostic-panel textarea { display:block; width:100%; box-sizing:border-box; padding:11px; margin:8px 0 14px; border:1px solid #ccc; border-radius:5px; }
+        .diagnostic-panel button { padding:10px 16px; margin:5px; cursor:pointer; border:0; border-radius:5px; }
+        .diagnostic-card { border:1px solid #ddd; padding:16px; margin:12px 0; border-radius:8px; }
+        .diagnostic-card button { background:#e8f0ff; }
+        .diagnostic-message { margin:12px 0; }
+        .diagnostic-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    </style>
+</head>
+<body>
+<header class="member-header">
+    <h1>Healthcare Service Finder</h1>
+    <p>Admin - Diagnostic Center Management</p>
+</header>
+
+<main class="diagnostic-admin">
+    <p><a href="admin-verification.html">← Back to Admin Dashboard</a></p>
+
+    <h2>Manage Diagnostic Centers</h2>
+    <p>Add centers, update their information and manage test prices.</p>
+
+    <p id="diagnosticAdminMessage" class="diagnostic-message"></p>
+
+    <section class="diagnostic-panel">
+        <h3 id="centerFormTitle">Add Diagnostic Center</h3>
+        <form id="centerForm">
+            <label>Center Name *</label>
+            <input id="centerName" required maxlength="200">
+
+            <label>Address *</label>
+            <textarea id="centerAddress" required></textarea>
+
+            <label>District</label>
+            <input id="centerDistrict" maxlength="100">
+
+            <label>Phone</label>
+            <input id="centerPhone" maxlength="20">
+
+            <label>Email</label>
+            <input id="centerEmail" type="email" maxlength="150">
+
+            <label>Description</label>
+            <textarea id="centerDescription"></textarea>
+
+            <button type="submit" id="centerSaveButton">Add Center</button>
+            <button type="button" id="cancelEditButton" hidden>Cancel Edit</button>
+        </form>
+    </section>
+
+    <section class="diagnostic-panel">
+        <h3>Add or Update Test Price</h3>
+        <form id="testForm">
+            <label>Select Diagnostic Center *</label>
+            <select id="testCenter" required>
+                <option value="">Select a center</option>
+            </select>
+
+            <label>Test Name *</label>
+            <input id="testName" required maxlength="200">
+
+            <label>Test Description</label>
+            <textarea id="testDescription"></textarea>
+
+            <label>Price (BDT) *</label>
+            <input id="testPrice" type="number" min="0" max="99999999.99" step="0.01" required>
+
+            <button type="submit">Save Test Price</button>
+        </form>
+    </section>
+
+    <section class="diagnostic-panel">
+        <div class="diagnostic-actions">
+            <h3>Existing Diagnostic Centers</h3>
+            <button type="button" id="refreshCenters">Refresh</button>
+        </div>
+        <div id="diagnosticCenterList">Loading centers...</div>
+    </section>
+</main>
+
+<script src="js/admin-diagnostic-centers.js"></script>
+<script src="/js/session.js"></script>
+</body>
+</html>

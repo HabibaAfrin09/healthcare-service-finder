@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Centers - Healthcare Finder</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .diagnostic-container { max-width: 1000px; margin: 35px auto; padding: 20px; }
+        .diagnostic-search { display: flex; gap: 10px; margin: 20px 0; }
+        .diagnostic-search input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; }
+        .diagnostic-search button, .details-button { padding: 10px 18px; border: 0; border-radius: 6px; background: #087f5b; color: white; cursor: pointer; }
+        .center-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 18px; margin: 15px 0; }
+        .center-card h3 { margin-top: 0; }
+        .test-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .test-table th, .test-table td { padding: 9px; border: 1px solid #ddd; text-align: left; }
+        #diagnosticMessage { margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/search.html">Healthcare Professionals</a>
+            <a href="/hospitals.html">Hospitals</a>
+            <a href="/diagnostic-centers.html">Diagnostic Centers</a>
+            <a href="/">Emergency</a>
+            <a href="/login.html">Login</a>
+            <a href="/register.html">Register</a>
+        </nav>
+    </header>
+
+    <main class="diagnostic-container">
+        <h1>Diagnostic Centers</h1>
+        <p>Find diagnostic centers and compare available test prices.</p>
+
+        <form id="diagnosticSearchForm" class="diagnostic-search">
+            <input id="diagnosticQuery" type="search" placeholder="Search center, address or test name">
+            <input id="diagnosticDistrict" type="text" placeholder="Enter district (e.g. Cumilla)">
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="diagnosticMessage" role="status"></p>
+        <section id="diagnosticResults"></section>
+    </main>
+
+    <script src="/js/diagnostic-centers.js"></script>
+    <script src="/js/session.js"></script>
+</body>
+</html>
+

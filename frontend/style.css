@@ -780,3 +780,475 @@ nav h2 {
 
 
 
+
+/* Search and Filter */
+
+.search-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.search-container h2 {
+    color: #2c7a7b;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.search-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.search-form input,
+.search-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.search-form button {
+    background: #2c7a7b;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #205e60;
+}
+
+.search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.search-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.search-card h3 {
+    color: #2c7a7b;
+    margin: 0 0 10px;
+}
+
+.search-card p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.verified-label {
+    color: #16803c;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+#searchMessage {
+    margin: 20px 0;
+    color: #555;
+}
+
+@media (max-width: 800px) {
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+/* Hospital Module */
+
+.hospital-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.hospital-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hospital-header h1 {
+    color: #2c7a7b;
+}
+
+.hospital-header p {
+    color: #666;
+}
+
+.hospital-search-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.hospital-search-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.hospital-search-form input,
+.hospital-search-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.hospital-search-form button {
+    padding: 13px 24px;
+    background: #2c7a7b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hospital-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.hospital-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow-wrap: anywhere;
+}
+
+.hospital-card h3 {
+    color: #2c7a7b;
+    margin-top: 0;
+}
+
+.hospital-card p {
+    line-height: 1.5;
+}
+
+.hospital-type {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #e0f2f1;
+    color: #205e60;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#hospitalMessage {
+    color: #555;
+    margin: 20px 0;
+}
+
+@media (max-width: 700px) {
+    .hospital-search-form {
+        grid-template-columns: 1fr;
+    }
+}
+/* Favorites button styling */
+.favorites-section {
+    margin: 24px 0;
+    padding: 18px;
+    background: #f0f7ff;
+    border: 1px solid #c9def5;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#favoriteButton {
+    display: inline-block;
+    min-width: 220px;
+    padding: 13px 24px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#favoriteButton:hover {
+    background: #1d4ed8;
+}
+
+#favoriteButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#favoriteMessage {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+/* ===== HOMEPAGE AND NAVIGATION IMPROVEMENTS ===== */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    padding: 16px 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.main-navigation h2 {
+    color: #205e60;
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+.main-navigation .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.main-navigation .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 10px 13px;
+    border-radius: 7px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.main-navigation .nav-links a:hover,
+.main-navigation .nav-links a.active {
+    background: #e8f4f3;
+    color: #205e60;
+}
+
+.main-navigation .nav-links a.auth-link {
+    border: 1px solid #cbd5e1;
+}
+
+.main-navigation #globalLogoutButton {
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.homepage-hero {
+    padding: 75px 20px 65px;
+    background: #f0f8f8;
+}
+
+.homepage-hero h1 {
+    color: #164e50;
+}
+
+.homepage-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.home-primary-button,
+.home-secondary-button,
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.home-primary-button {
+    background: #2563eb;
+    color: white;
+}
+
+.home-primary-button:hover {
+    background: #1d4ed8;
+}
+
+.home-secondary-button {
+    background: white;
+    color: #205e60;
+    border: 1px solid #205e60;
+}
+
+.home-secondary-button:hover {
+    background: #e8f4f3;
+}
+
+.homepage-services {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 45px 5% 65px;
+}
+
+.homepage-services h2 {
+    font-size: 29px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.services-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.home-service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.home-service-card h3 {
+    color: #205e60;
+    margin: 0;
+}
+
+.home-service-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.home-service-card .service-link {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    background: #e8f4f3;
+    color: #205e60;
+    text-align: center;
+}
+
+.home-service-card .service-link:hover {
+    background: #cce8e5;
+}
+
+@media (max-width: 850px) {
+    .main-navigation {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .main-navigation h2 {
+        text-align: center;
+    }
+
+    .main-navigation .nav-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .main-navigation .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .main-navigation .nav-links a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .homepage-hero {
+        padding: 45px 18px;
+    }
+
+    .homepage-hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Search result profile link */
+.search-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.search-card .profile-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 20px;
+    background: #2c7a7b;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.search-card .profile-link:hover {
+    background: #205e60;
+}
+

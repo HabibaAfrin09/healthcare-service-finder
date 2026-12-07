@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strconv"
 	"strings"
@@ -103,4 +104,18 @@ func adminTestHandler(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{
 		"message": "Admin access granted",
 	})
+}
+
+func getAuthenticatedUserID(r *http.Request) (int64, error) {
+	claims, ok := r.Context().Value(userClaimsKey).(*Claims)
+	if !ok || claims == nil || !strings.HasPrefix(claims.Subject, "user:") {
+		return 0, errors.New("authenticated user not found")
+	}
+
+	userID, err := strconv.ParseInt(strings.TrimPrefix(claims.Subject, "user:"), 10, 64)
+	if err != nil || userID <= 0 {
+		return 0, errors.New("invalid user identity")
+	}
+
+	return userID, nil
 }

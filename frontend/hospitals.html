@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitals | Healthcare Service Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h2>Healthcare Finder</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="search.html">Healthcare Professionals</a>
+            <a href="hospitals.html">Hospitals</a>
+        </div>
+    </nav>
+
+    <main class="hospital-container">
+        <header class="hospital-header">
+            <h1>Find Hospitals</h1>
+            <p>Search government and private hospitals.</p>
+        </header>
+
+        <form id="hospitalSearchForm" class="hospital-search-form">
+            <div>
+                <label for="hospitalQuery">Hospital name or address</label>
+                <input id="hospitalQuery" type="text" placeholder="Search by name or address">
+            </div>
+
+            <div>
+                <label for="hospitalType">Hospital type</label>
+                <select id="hospitalType">
+                    <option value="">All hospitals</option>
+                    <option value="government">Government</option>
+                    <option value="private">Private</option>
+                </select>
+            </div>
+
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="hospitalMessage" role="status">Loading hospitals...</p>
+        <section id="hospitalResults" class="hospital-results"></section>
+    </main>
+
+    <script src="js/hospitals.js"></script>
+<script src="/js/session.js"></script>
+</body>
+</html>
