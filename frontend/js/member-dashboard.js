@@ -2,7 +2,7 @@
 function showValue(id, value) {
     document.getElementById(id).textContent =
         value === null || value === undefined || value === ""
-            ? "â€”"
+            ? "Not provided"
             : value;
 }
 
@@ -17,11 +17,10 @@ function loadDashboard(profile) {
     showValue("displayDistrict", profile.district);
     showValue("displayWorkplaceType", profile.workplace_type);
 
-    showValue(
-        "displayFee",
+    showValue("displayFee",
         profile.consultation_fee == null
             ? null
-            : "à§³" + profile.consultation_fee
+            : "\u09F3" + profile.consultation_fee
     );
 
     showValue("displayPhone", profile.assistant_phone);
@@ -265,3 +264,4 @@ async function loadSavedProfessionals() {
 }
 
 document.addEventListener("DOMContentLoaded", loadSavedProfessionals);
+

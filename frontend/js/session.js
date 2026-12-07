@@ -10,12 +10,11 @@
         currentUser = null;
     }
 
-    if (!nav) return;
-
-    const navLinks = nav.querySelector(".nav-links");
+    const navLinks = nav ? nav.querySelector(".nav-links") : null;
 
     if (token && currentUser && navLinks) {
-        if (currentUser.role === "user") {
+        if (currentUser.role === "user" &&
+            !navLinks.querySelector('a[href="/favorites.html"]')) {
             const favoritesLink = document.createElement("a");
             favoritesLink.href = "/favorites.html";
             favoritesLink.textContent = "My Favorites";
@@ -43,8 +42,13 @@
 
     if (navLinks) {
         navLinks.appendChild(button);
-    } else {
+    } else if (nav) {
         nav.appendChild(button);
+    } else {
+        button.style.cssText +=
+            "position:fixed;top:15px;right:20px;z-index:9999;" +
+            "box-shadow:0 2px 8px rgba(0,0,0,0.2);";
+        document.body.appendChild(button);
     }
 
     button.addEventListener("click", function () {
