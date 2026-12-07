@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -88,6 +88,7 @@
                 <p><strong>Specialty:</strong> <span id="specialty"></span></p>
                 <p><strong>Experience:</strong> <span id="experience"></span></p>
                 <p><strong>Workplace:</strong> <span id="workplace"></span></p>
+                <p><strong>District:</strong> <span id="district"></span></p>
                 <p><strong>Workplace Type:</strong> <span id="workplaceType"></span></p>
                 <p><strong>Consultation Fee:</strong> <span id="consultationFee"></span></p>
                 <p><strong>Available Times:</strong> <span id="availableTimes"></span></p>
@@ -99,6 +100,11 @@
                     Contact Assistant
                 </a>
             </div>
+
+            <section class="favorites-section">
+                <button type="button" id="favoriteButton" hidden>Save to Favorites</button>
+                <p id="favoriteMessage" aria-live="polite"></p>
+            </section>
 
             <section class="reviews-section">
                 <h2>Patient Reviews</h2>
@@ -140,5 +146,8 @@
     </main>
 
     <script src="js/public-profile.js"></script>
+<script src="/js/session.js"></script>
 </body>
 </html>
+
+

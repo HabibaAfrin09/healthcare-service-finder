@@ -33,8 +33,10 @@ loginForm.addEventListener("submit", async function (event) {
         loginMessage.style.color = "green";
         loginMessage.textContent = "Login successful!";
 
-        if (result.user.role === "member") {
-            window.location.href = "/member-profile.html";
+        if (result.user.role === "admin") {
+            window.location.href = "/admin-verification.html";
+        } else if (result.user.role === "member") {
+            window.location.href = "/member-dashboard.html";
         } else {
             window.location.href = "/";
         }
@@ -44,3 +46,5 @@ loginForm.addEventListener("submit", async function (event) {
         loginMessage.textContent = "Cannot connect to server.";
     }
 });
+
+

@@ -1,19 +1,4 @@
 
-const demoProfile = {
-    full_name: "Demo Healthcare Member",
-    member_type: "doctor",
-    degree: "MBBS",
-    qualifications: "FCPS",
-    specialty: "Cardiology",
-    experience_years: 5,
-    workplace_name: "Demo Medical Center",
-    workplace_type: "private",
-    consultation_fee: 500,
-    assistant_phone: "01712345678",
-    available_times: "Sunday - Thursday, 5 PM - 9 PM",
-    verification_status: "pending"
-};
-
 function showValue(id, value) {
     document.getElementById(id).textContent =
         value === null || value === undefined || value === ""
@@ -29,6 +14,7 @@ function loadDashboard(profile) {
     showValue("displaySpecialty", profile.specialty);
     showValue("displayExperience", profile.experience_years + " years");
     showValue("displayWorkplace", profile.workplace_name);
+    showValue("displayDistrict", profile.district);
     showValue("displayWorkplaceType", profile.workplace_type);
 
     showValue(
@@ -56,6 +42,48 @@ function loadDashboard(profile) {
 
 
 
+
+
+// Load the logged-in member's real profile
+async function loadMyProfile() {
+    const token = localStorage.getItem("authToken");
+
+    if (!token) {
+        window.location.href = "/login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/member/profile", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                window.location.href = "/member-profile.html";
+                return;
+            }
+
+            throw new Error(result.error || "Could not load profile.");
+        }
+
+        const profile = result.profile || result;
+        loadDashboard(profile);
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+        const status = document.getElementById("verificationStatus");
+        if (status) {
+            status.textContent = error.message;
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadMyProfile);
 
 // ===== MEMBER VERIFICATION DOCUMENTS =====
 
@@ -176,3 +204,64 @@ if (documentForm) {
 }
 
 loadMemberDocuments();
+
+
+
+// ===== SAVED PROFESSIONALS =====
+
+async function loadSavedProfessionals() {
+    const list = document.getElementById("savedProfessionalsList");
+    const token = localStorage.getItem("authToken");
+
+    if (!list) return;
+
+    if (!token) {
+        list.textContent = "Please login first.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/favorites", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not load saved professionals.");
+        }
+
+        list.replaceChildren();
+
+        if (!Array.isArray(result) || result.length === 0) {
+            list.textContent = "You have not saved any professionals yet.";
+            return;
+        }
+
+        result.forEach(function (member) {
+            const card = document.createElement("div");
+            card.className = "saved-professional-item";
+
+            const name = document.createElement("h3");
+            name.textContent = member.full_name;
+
+            const details = document.createElement("p");
+            details.textContent =
+                [member.member_type, member.specialty, member.workplace_name]
+                    .filter(Boolean)
+                    .join(" | ");
+
+            const link = document.createElement("a");
+            link.href = "/public-profile.html?id=" + encodeURIComponent(member.member_id);
+            link.textContent = "View Profile";
+
+            card.append(name, details, link);
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        list.textContent = error.message;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadSavedProfessionals);

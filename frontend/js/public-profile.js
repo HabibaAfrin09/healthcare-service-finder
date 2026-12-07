@@ -1,4 +1,4 @@
-﻿const loadingSection = document.getElementById("profileLoading");
+const loadingSection = document.getElementById("profileLoading");
 const errorSection = document.getElementById("profileError");
 const errorMessage = document.getElementById("errorMessage");
 const profileSection = document.getElementById("publicProfile");
@@ -32,6 +32,7 @@ async function loadPublicProfile() {
     setText("specialty", data.specialty);
     setText("experience", `${data.experience_years} years`);
     setText("workplace", data.workplace_name);
+    setText("district", data.district);
     setText("workplaceType", data.workplace_type);
 
     setText(
@@ -198,6 +199,7 @@ async function initializeProfile() {
         profileSection.hidden = false;
 
         setupReviewForm();
+        setupFavoriteButton();
         await loadReviews();
 
     } catch (error) {
@@ -206,3 +208,81 @@ async function initializeProfile() {
 }
 
 initializeProfile();
+
+
+// ===== FAVORITES =====
+
+async function setupFavoriteButton() {
+    const button = document.getElementById("favoriteButton");
+    const message = document.getElementById("favoriteMessage");
+    const token = localStorage.getItem("authToken");
+
+    let currentUser = null;
+
+    try {
+        currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    } catch {
+        currentUser = null;
+    }
+
+    if (!token || !currentUser || currentUser.role !== "user") {
+        return;
+    }
+
+    button.hidden = false;
+    button.disabled = true;
+    message.textContent = "Checking favorites...";
+
+    let isFavorite = false;
+
+    try {
+        const response = await fetch("/api/favorites", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not check favorites.");
+        }
+
+        isFavorite = result.some(item => Number(item.member_id) === Number(profileID));
+        button.textContent = isFavorite ? "Remove from Favorites" : "Save to Favorites";
+        message.textContent = "";
+    } catch (error) {
+        message.textContent = error.message;
+        button.hidden = true;
+        return;
+    } finally {
+        button.disabled = false;
+    }
+
+    button.addEventListener("click", async function () {
+        button.disabled = true;
+        message.textContent = "Please wait...";
+
+        try {
+            const response = await fetch(
+                `/api/favorites/${encodeURIComponent(profileID)}`,
+                {
+                    method: isFavorite ? "DELETE" : "POST",
+                    headers: { "Authorization": "Bearer " + token }
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Favorite update failed.");
+            }
+
+            isFavorite = !isFavorite;
+            button.textContent = isFavorite ? "Remove from Favorites" : "Save to Favorites";
+            message.textContent = result.message || "Favorites updated.";
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+}

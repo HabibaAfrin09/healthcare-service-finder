@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 	"database/sql"
@@ -32,6 +32,7 @@ func publicMemberProfileHandler(w http.ResponseWriter, r *http.Request) {
 		specialty       sql.NullString
 		experience      int
 		workplaceName   sql.NullString
+		district        sql.NullString
 		workplaceType   sql.NullString
 		consultationFee sql.NullFloat64
 		assistantPhone  sql.NullString
@@ -50,6 +51,7 @@ func publicMemberProfileHandler(w http.ResponseWriter, r *http.Request) {
 			mp.specialty,
 			mp.experience_years,
 			mp.workplace_name,
+			mp.district,
 			mp.workplace_type,
 			mp.consultation_fee,
 			mp.assistant_phone,
@@ -75,6 +77,7 @@ func publicMemberProfileHandler(w http.ResponseWriter, r *http.Request) {
 		&specialty,
 		&experience,
 		&workplaceName,
+		&district,
 		&workplaceType,
 		&consultationFee,
 		&assistantPhone,
@@ -111,6 +114,7 @@ func publicMemberProfileHandler(w http.ResponseWriter, r *http.Request) {
 		"specialty":        specialty.String,
 		"experience_years": experience,
 		"workplace_name":   workplaceName.String,
+		"district":         district.String,
 		"workplace_type":   workplaceType.String,
 		"consultation_fee": fee,
 		"assistant_phone":  assistantPhone.String,

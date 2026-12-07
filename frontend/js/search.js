@@ -1,4 +1,4 @@
-﻿const searchForm = document.getElementById("searchForm");
+const searchForm = document.getElementById("searchForm");
 const searchResults = document.getElementById("searchResults");
 const searchMessage = document.getElementById("searchMessage");
 
@@ -50,12 +50,19 @@ function showResults(members) {
             `${member.experience_years ?? 0} years`
         ));
         card.appendChild(createDetail("Workplace", member.workplace_name));
+        card.appendChild(createDetail("District", member.district));
         card.appendChild(createDetail(
             "Consultation Fee",
             member.consultation_fee == null
                 ? "Not specified"
                 : `\u09F3${member.consultation_fee}`
         ));
+
+        const profileLink = document.createElement("a");
+        profileLink.className = "profile-link";
+        profileLink.href = `/public-profile.html?id=${encodeURIComponent(member.id)}`;
+        profileLink.textContent = "View Profile";
+        card.appendChild(profileLink);
 
         searchResults.appendChild(card);
     });
@@ -65,12 +72,14 @@ async function searchMembers() {
     const query = document.getElementById("searchQuery").value.trim();
     const memberType = document.getElementById("memberTypeFilter").value;
     const specialty = document.getElementById("specialtyFilter").value.trim();
+    const district = document.getElementById("districtFilter").value.trim();
 
     const params = new URLSearchParams();
 
     if (query) params.set("q", query);
     if (memberType) params.set("member_type", memberType);
     if (specialty) params.set("specialty", specialty);
+    if (district) params.set("district", district);
 
     searchMessage.textContent = "Searching...";
     searchResults.replaceChildren();
@@ -98,3 +107,4 @@ searchForm.addEventListener("submit", function(event) {
 });
 
 searchMembers();
+

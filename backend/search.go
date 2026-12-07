@@ -14,6 +14,7 @@ type SearchMember struct {
 	Specialty       *string  `json:"specialty"`
 	ExperienceYears int      `json:"experience_years"`
 	WorkplaceName   *string  `json:"workplace_name"`
+	District        *string  `json:"district"`
 	ConsultationFee *float64 `json:"consultation_fee"`
 }
 
@@ -28,8 +29,9 @@ func searchMembersHandler(w http.ResponseWriter, r *http.Request) {
 	query := strings.TrimSpace(r.URL.Query().Get("q"))
 	memberType := strings.TrimSpace(r.URL.Query().Get("member_type"))
 	specialty := strings.TrimSpace(r.URL.Query().Get("specialty"))
+	district := strings.TrimSpace(r.URL.Query().Get("district"))
 
-	if len(query) > 150 || len(specialty) > 150 {
+	if len(query) > 150 || len(specialty) > 150 || len(district) > 100 {
 		http.Error(w, `{"error":"Search input too long"}`, http.StatusBadRequest)
 		return
 	}
@@ -43,32 +45,34 @@ func searchMembersHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	sqlQuery := `
-		SELECT
-			mp.id,
-			u.full_name,
-			mp.member_type,
-			mp.degree,
-			mp.specialty,
-			mp.experience_years,
-			mp.workplace_name,
-			mp.consultation_fee
-		FROM member_profiles mp
-		JOIN users u ON mp.user_id = u.id
-		WHERE mp.verification_status = 'approved'
-	`
+        SELECT
+            mp.id,
+            u.full_name,
+            mp.member_type,
+            mp.degree,
+            mp.specialty,
+            mp.experience_years,
+            mp.workplace_name,
+            mp.district,
+            mp.consultation_fee
+        FROM member_profiles mp
+        JOIN users u ON mp.user_id = u.id
+        WHERE mp.verification_status = 'approved'
+    `
 
 	args := []interface{}{}
 
 	if query != "" {
 		sqlQuery += `
-			AND (
-				u.full_name LIKE ?
-				OR mp.specialty LIKE ?
-				OR mp.workplace_name LIKE ?
-			)
-		`
+            AND (
+                u.full_name LIKE ?
+                OR mp.specialty LIKE ?
+                OR mp.workplace_name LIKE ?
+                OR mp.district LIKE ?
+            )
+        `
 		pattern := "%" + query + "%"
-		args = append(args, pattern, pattern, pattern)
+		args = append(args, pattern, pattern, pattern, pattern)
 	}
 
 	if memberType != "" {
@@ -79,6 +83,11 @@ func searchMembersHandler(w http.ResponseWriter, r *http.Request) {
 	if specialty != "" {
 		sqlQuery += " AND mp.specialty LIKE ?"
 		args = append(args, "%"+specialty+"%")
+	}
+
+	if district != "" {
+		sqlQuery += " AND mp.district LIKE ?"
+		args = append(args, "%"+district+"%")
 	}
 
 	sqlQuery += " ORDER BY u.full_name ASC LIMIT 100"
@@ -103,6 +112,7 @@ func searchMembersHandler(w http.ResponseWriter, r *http.Request) {
 			&member.Specialty,
 			&member.ExperienceYears,
 			&member.WorkplaceName,
+			&member.District,
 			&member.ConsultationFee,
 		)
 
